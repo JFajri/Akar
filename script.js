@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Hero intro ---------- */
   const hero = document.querySelector(".hero");
-  requestAnimationFrame(() => setTimeout(() => hero.classList.add("is-ready"), 150));
+  if (hero) requestAnimationFrame(() => setTimeout(() => hero.classList.add("is-ready"), 150));
 
   /* ---------- Scroll reveal ---------- */
   const revealEls = document.querySelectorAll(".reveal");
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cursor.style.left = e.clientX + "px";
       cursor.style.top = e.clientY + "px";
     });
-    document.querySelectorAll("a, button, .practice__item, .moment").forEach(el => {
+    document.querySelectorAll("a, button, .practice__item, .moment, .profile, .explore__card").forEach(el => {
       el.addEventListener("mouseenter", () => cursor.classList.add("is-big"));
       el.addEventListener("mouseleave", () => cursor.classList.remove("is-big"));
     });
@@ -48,27 +48,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Contact form (frontend only) ---------- */
   const form = document.getElementById("contactForm");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const btn = form.querySelector(".btn--wide");
-    btn.classList.add("is-sent");
-    setTimeout(() => {
-      btn.classList.remove("is-sent");
-      form.reset();
-      form.querySelectorAll("input, textarea").forEach(f => f.blur());
-    }, 2600);
-  });
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = form.querySelector(".btn--wide");
+      btn.classList.add("is-sent");
+      setTimeout(() => {
+        btn.classList.remove("is-sent");
+        form.reset();
+        form.querySelectorAll("input, textarea").forEach(f => f.blur());
+      }, 2600);
+    });
+  }
 
   /* ---------- 3D hero object ---------- */
   initHeroScene();
+
+  /* ---------- Wikipedia-sourced photos ---------- */
+  loadWikiImages();
 });
+
+/* =========================================================
+   Loads real 2D photos from Wikipedia's public thumbnail API
+   for every element carrying a [data-wiki="Article_Title"]
+   attribute (banners, galleries, profile portraits).
+   ========================================================= */
+async function loadWikiImages() {
+  const nodes = Array.from(document.querySelectorAll("[data-wiki]"));
+  if (!nodes.length) return;
+
+  const titles = [...new Set(nodes.map(n => n.dataset.wiki))];
+  const endpoint =
+    "https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=1000&redirects=1&format=json&origin=*&titles=" +
+    encodeURIComponent(titles.join("|"));
+
+  try {
+    const res = await fetch(endpoint);
+    const data = await res.json();
+    const pages = Object.values(data.query?.pages || {});
+
+    const byTitle = {};
+    pages.forEach(p => {
+      if (p.thumbnail?.source) byTitle[p.title.replace(/ /g, "_")] = p.thumbnail.source;
+    });
+    // account for redirects (e.g. requested title differs from canonical title)
+    (data.query?.redirects || []).forEach(r => {
+      const canonical = r.to.replace(/ /g, "_");
+      if (byTitle[canonical]) byTitle[r.from.replace(/ /g, "_")] = byTitle[canonical];
+    });
+
+    nodes.forEach(node => {
+      const src = byTitle[node.dataset.wiki];
+      if (!src) return;
+      const img = new Image();
+      img.onload = () => {
+        node.style.backgroundImage = `url("${src}")`;
+        node.classList.add("is-loaded");
+      };
+      img.onerror = () => node.classList.add("is-loaded");
+      img.src = src;
+    });
+  } catch (err) {
+    // Offline or blocked: keep the soft placeholder color, stop the shimmer.
+    nodes.forEach(n => n.classList.add("is-loaded"));
+  }
+}
 
 function initHeroScene() {
   const canvas = document.getElementById("heroCanvas");
   if (!canvas || typeof THREE === "undefined") return;
 
   const heroSection = document.querySelector(".hero");
-  const colors = { deep: 0x1e3d2a, mid: 0x3f6e4e, soft: 0x8fb79b };
+  const colors = { deep: 0x263e1b, mid: 0x8ba33c, soft: 0xc4d482 };
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);

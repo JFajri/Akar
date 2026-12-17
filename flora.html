@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flora — AKAR</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="flora">
+
+<div class="grain"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__brand">
+    <span class="nav__mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 4C20 4 8 12 8 24C8 31 13 36 20 36C27 36 32 31 32 24C32 12 20 4 20 4Z" stroke="currentColor" stroke-width="1.6"/><path d="M20 12V36" stroke="currentColor" stroke-width="1.6"/></svg>
+    </span>
+    AKAR
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="index.html"><span>01</span>Beranda</a>
+    <a href="flora.html" class="is-active"><span>02</span>Flora</a>
+    <a href="fauna.html"><span>03</span>Fauna</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" aria-label="Buka menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============ BANNER ============ -->
+<section class="banner" id="top" data-wiki="Fern">
+  <div class="banner__overlay"></div>
+  <div class="banner__content">
+    <p class="hero__eyebrow reveal">halaman 02</p>
+    <h1 class="banner__title reveal">Flora Hutan</h1>
+    <p class="hero__desc reveal">
+      Tumbuhan tidak hanya berdiri diam — mereka menyaring udara, menahan
+      tanah, dan menjadi rumah bagi ribuan makhluk lain.
+    </p>
+  </div>
+  <div class="banner__leaves" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+</section>
+
+<main>
+
+  <!-- ============ PROFIL TUMBUHAN ============ -->
+  <section class="profiles">
+    <p class="section-tag reveal center">Mengenal — 01</p>
+    <h2 class="reveal center">Lima tumbuhan penjaga hutan</h2>
+
+    <article class="profile reveal">
+      <div class="profile__media" data-wiki="Oak"></div>
+      <div class="profile__body">
+        <span class="chip">Pohon</span>
+        <h3>Pohon Ek</h3>
+        <p>Salah satu pohon berumur paling panjang di hutan beriklim sedang. Akarnya yang dalam menahan tanah dari erosi, sementara tajuknya yang lebar menjadi rumah bagi burung, serangga, dan tupai. Buah ek atau acorn menjadi sumber pangan penting bagi banyak hewan saat musim dingin tiba.</p>
+      </div>
+    </article>
+
+    <article class="profile profile--reverse reveal">
+      <div class="profile__media" data-wiki="Fern"></div>
+      <div class="profile__body">
+        <span class="chip">Tumbuhan Paku</span>
+        <h3>Pakis</h3>
+        <p>Pakis tumbuh subur di lantai hutan yang teduh dan lembap. Tumbuhan ini tidak berbunga maupun berbiji — ia berkembang biak melalui spora yang tersebar dari balik daunnya. Kehadirannya menandakan kelembapan tanah yang sehat.</p>
+      </div>
+    </article>
+
+    <article class="profile reveal">
+      <div class="profile__media" data-wiki="Moss"></div>
+      <div class="profile__body">
+        <span class="chip">Lumut</span>
+        <h3>Lumut</h3>
+        <p>Lumut menyelimuti batu dan batang pohon seperti karpet hijau lembut. Tanpa akar sejati, ia menyerap air langsung dari udara dan menjadi salah satu tanda paling awal bahwa sebuah hutan sudah tumbuh lama tanpa banyak gangguan.</p>
+      </div>
+    </article>
+
+    <article class="profile profile--reverse reveal">
+      <div class="profile__media" data-wiki="Bluebell_(plant)"></div>
+      <div class="profile__body">
+        <span class="chip">Bunga Liar</span>
+        <h3>Bunga Lonceng Liar</h3>
+        <p>Setiap awal musim semi, bunga lonceng liar berwarna ungu-biru menutupi lantai hutan sebelum kanopi di atasnya kembali lebat berdaun. Warnanya yang cerah menarik lebah dan kupu-kupu pertama di tahun itu.</p>
+      </div>
+    </article>
+
+    <article class="profile reveal">
+      <div class="profile__media" data-wiki="Mushroom"></div>
+      <div class="profile__body">
+        <span class="chip">Jamur</span>
+        <h3>Jamur</h3>
+        <p>Jamur adalah pengurai alami — mereka memecah kayu dan daun mati menjadi nutrisi yang kembali menyuburkan tanah. Jaringan benang halusnya di bawah tanah bahkan membantu pepohonan saling bertukar nutrisi.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ GALERI ============ -->
+  <section class="moments" id="galeri">
+    <p class="section-tag reveal">Galeri — 02</p>
+    <h2 class="reveal">Tekstur dan warna dari lantai hingga kanopi</h2>
+
+    <div class="moments__grid">
+      <div class="moment moment--a reveal" data-wiki="Old-growth_forest"><span>Hutan tua</span></div>
+      <div class="moment moment--b reveal" data-wiki="Canopy_(biology)"><span>Kanopi</span></div>
+      <div class="moment moment--c reveal" data-wiki="Meadow"><span>Padang rumput</span></div>
+      <div class="moment moment--d reveal" data-wiki="Forest_floor"><span>Lantai hutan</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© 2026 AKAR. Menjaga akar, merawat hutan.</span>
+  <a href="#top" class="footer__top">kembali ke atas ↑</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
