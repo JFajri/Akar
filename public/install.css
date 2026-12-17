@@ -1,0 +1,43 @@
+/* Gaya khusus halaman pemasangan — memakai token warna dari style.css */
+body.installer{
+  margin:0; min-height:100svh; display:flex; align-items:center; justify-content:center;
+  background: radial-gradient(120% 90% at 50% 10%, #EFF7E4 0%, var(--bg) 55%, var(--bg-alt) 100%);
+  padding: 3rem 1.2rem;
+}
+.ibox{ width:min(560px,100%); background: var(--white); border-radius: 28px; padding: 2.4rem clamp(1.4rem,4vw,2.6rem) 2.6rem; box-shadow: 0 30px 70px -30px rgba(38,62,27,.35); }
+.ibox__head{ display:flex; align-items:center; gap:.7rem; margin-bottom: 1.6rem; }
+.ibox__mark{ width:30px; height:30px; color: var(--green-mid); }
+.ibox__head strong{ display:block; font: 450 1.15rem var(--font-display); color: var(--green-deep); }
+.ibox__head span{ font-size: .78rem; color: var(--green-mid); }
+.istep{ font-size: .78rem; letter-spacing:.06em; text-transform:uppercase; color: var(--green-mid); margin-bottom:.5rem; }
+.ibox h1{ font-size: clamp(1.5rem, 4vw, 1.9rem); margin: 0 0 .7rem; }
+.ilead{ color:#3A4C2A; margin: 0 0 1.4rem; font-size:.95rem; }
+.imuted{ color:#6B7A57; font-size:.8rem; margin-top:.9rem; }
+.imuted code, .ilead code{ background: var(--green-pale); padding:.1rem .35rem; border-radius:6px; }
+
+.ichecks{ list-style:none; margin:0 0 1.6rem; padding:0; display:grid; gap:.5rem; }
+.ichecks li{ display:flex; align-items:center; gap:.7rem; padding:.6rem .8rem; border-radius:12px; background: var(--bg-alt); font-size:.9rem; color: var(--green-deep); }
+.ichecks li.bad{ background:#FBEAE4; color:#8C3B26; }
+.idot{ width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:.8rem; background: var(--green-mid); color:#fff; flex:none; }
+.ichecks li.bad .idot{ background:#B5533C; }
+
+.iform{ display:grid; gap:1.3rem; }
+.iform fieldset{ border:1px solid rgba(38,62,27,.15); border-radius:16px; padding:1rem 1.1rem 1.2rem; }
+.iform legend{ font-size:.85rem; font-weight:600; color: var(--green-deep); padding:0 .4rem; }
+.iform label{ display:grid; gap:.35rem; font-size:.85rem; color: var(--green-deep); margin-top:.8rem; }
+.iform label:first-child{ margin-top:0; }
+.iform small{ font-weight:400; color:#6B7A57; }
+.iform input{
+  font:400 .96rem Inter, sans-serif; padding:.7rem .85rem; border-radius:12px; border:1px solid rgba(38,62,27,.2);
+  background:#fff; color: var(--ink); width:100%;
+}
+.iform input:focus{ outline:none; border-color: var(--green-mid); box-shadow: 0 0 0 4px rgba(139,163,60,.18); }
+.igrid{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media (max-width:520px){ .igrid{ grid-template-columns:1fr; } }
+
+.btn--wide{ width:100%; display:block; text-align:center; }
+.iactions{ display:grid; gap:.7rem; margin: 1.2rem 0; }
+.flash{ padding:.85rem 1rem; border-radius:14px; font-size:.88rem; margin-bottom:1.2rem; }
+.flash--ok{ background: var(--green-pale); color: var(--green-deep); }
+.flash--error{ background:#FBEAE4; color:#8C3B26; }
+.flash--error div + div{ margin-top:.3rem; }
